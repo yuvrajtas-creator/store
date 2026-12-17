@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import { products as catalogProducts } from '../shared/products.js';
+import { registerAuthRoutes } from '../shared/auth.js';
 
 const app = express();
 app.use(cors());
@@ -48,5 +49,6 @@ app.get('/api/products', async (_req, res) => {
 });
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', database: mongoose.connection.readyState === 1 ? 'connected' : 'demo mode' }));
+registerAuthRoutes(app, connect);
 
 export default app;

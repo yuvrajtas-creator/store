@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import { products as catalogProducts } from '../shared/products.js';
+import { registerAuthRoutes } from '../shared/auth.js';
 
 const app = express();
 app.use(cors());
@@ -21,6 +22,7 @@ const productSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 const Product = mongoose.model('Product', productSchema);
+const connect = () => mongoose.connection.readyState === 1 ? Promise.resolve() : mongoose.connect(process.env.MONGODB_URI);
 
 const seedProducts = [
   { name: 'The Siena Coat', category: 'Outerwear', price: 289, oldPrice: 360, image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85', tag: 'Bestseller', description: 'A softly structured wool-blend coat with an easy, enveloping silhouette.', sizes: ['XS', 'S', 'M', 'L'], colors: ['Camel', 'Black'] },
@@ -41,6 +43,7 @@ app.get('/api/products', async (_req, res) => {
 });
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', database: mongoose.connection.readyState === 1 ? 'connected' : 'demo mode' }));
+registerAuthRoutes(app, connect);
 
 const port = process.env.PORT || 5000;
 const start = async () => {
