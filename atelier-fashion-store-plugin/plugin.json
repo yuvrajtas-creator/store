@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "atelier-fashion-store",
+  "version": "0.1.0",
+  "description": "Store operations guidance for the Atelier No. 07 fashion storefront.",
+  "repository": "https://github.com/yuvrajtas-creator/store.git",
+  "license": "MIT",
+  "author": { "name": "Yuvraj Tas" },
+  "keywords": ["fashion", "store", "products", "catalog", "ecommerce"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Atelier Fashion Store",
+        "shortDescription": "Operate the fashion storefront",
+        "longDescription": "Use the Atelier Fashion Store workflow to reason about the product catalog, storefront behavior, API data, and deployment configuration in the connected GitHub project.",
+        "developerName": "Yuvraj Tas",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": "Help me manage and improve the Atelier fashion storefront."
+      }
+    }
+  }
+}
