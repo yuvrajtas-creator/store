@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, Check, Heart, Menu, Minus, Plus, Search, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { products as catalogProducts } from '../../shared/products.js';
 import './styles.css';
 
 const fallbackProducts = [
@@ -12,6 +13,8 @@ const fallbackProducts = [
   { _id: '6', name: 'Ribbed Essential Tee', category: 'Essentials', price: 48, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85', tag: '' }
 ];
 
+const storefrontProducts = catalogProducts;
+
 function ProductCard({ product, liked, onLike, onAdd }) {
   return <article className="product-card">
     <div className="product-image"><img src={product.image} alt={product.name}/>{product.tag && <span className="tag">{product.tag}</span>}<button className={`heart ${liked ? 'liked' : ''}`} onClick={() => onLike(product._id)} aria-label="Save item"><Heart size={18} fill={liked ? 'currentColor' : 'none'}/></button><button className="quick-add" onClick={() => onAdd(product)}>Quick add <Plus size={16}/></button></div>
@@ -20,7 +23,7 @@ function ProductCard({ product, liked, onLike, onAdd }) {
 }
 
 function App() {
-  const [products, setProducts] = useState(fallbackProducts);
+  const [products, setProducts] = useState(storefrontProducts);
   const [category, setCategory] = useState('All pieces');
   const [liked, setLiked] = useState([]);
   const [cart, setCart] = useState([]);

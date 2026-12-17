@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import { products as catalogProducts } from '../shared/products.js';
 
 const app = express();
 app.use(cors());
@@ -40,7 +41,7 @@ app.get('/api/products', async (_req, res) => {
   try {
     await connect();
     const products = await Product.find().sort({ createdAt: -1 });
-    res.json(products.length ? products : seedProducts);
+    res.json(products.length ? products : catalogProducts);
   } catch {
     res.json(seedProducts);
   }
