@@ -46,7 +46,9 @@ function App() {
     event.preventDefault(); setAuthError('');
     try {
       const response = await fetch(`/api/auth/${authMode}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(authForm) });
-      const data = await response.json();
+      const raw = await response.text();
+      let data = {};
+      try { data = raw ? JSON.parse(raw) : {}; } catch { throw new Error('Account service is unavailable. Please try again after the latest deployment finishes.'); }
       if (!response.ok) throw new Error(data.message || 'Something went wrong.');
       localStorage.setItem('atelier_token', data.token); localStorage.setItem('atelier_user', JSON.stringify(data.user)); setUser(data.user); setAuthOpen(false); setAuthForm({ name: '', email: '', password: '' }); setToast(authMode === 'login' ? 'Welcome back' : 'Your account is ready'); setTimeout(() => setToast(''), 2200);
     } catch (error) { setAuthError(error.message); }
